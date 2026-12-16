@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_boss.gd" id="1_boss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss"]
+size = Vector2(58, 40)
+
+[node name="EnemyBoss" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_boss")
+max_hp = 900
+score_value = 1200
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_boss")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.85, 0.3, 0.42, 1)
+polygon = PackedVector2Array(-30, -20, -12, -20, 0, -30, 12, -20, 30, -20, 22, 8, 8, 20, -8, 20, -22, 8)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(1, 0.85, 0.4, 1)
+polygon = PackedVector2Array(-6, -6, 6, -6, 6, 6, -6, 6)

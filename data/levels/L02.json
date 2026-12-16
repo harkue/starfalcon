@@ -1,0 +1,36 @@
+{
+  "level_id": "L02",
+  "boss": { "hp": 1200, "score": 1500 },
+  "waves": [
+    {
+      "id": "w01",
+      "trigger": "time",
+      "clear_condition": "all_dead",
+      "duration": 40.0,
+      "spawns": [
+        { "type": "scout", "count": 5, "interval": 1.0, "hp": 30, "speed": 80, "x": [60, 120, 180, 240, 300] }
+      ]
+    },
+    {
+      "id": "w02",
+      "trigger": "after_wave",
+      "duration": 16.0,
+      "spawns": [
+        { "type": "wanderer", "count": 3, "interval": 1.8, "hp": 60, "speed": 45 },
+        { "type": "scout", "count": 4, "interval": 1.2, "hp": 30, "speed": 95 }
+      ],
+      "pickups": [{ "type": "crystal", "count": 1, "x": 270 }]
+    },
+    {
+      "id": "w03",
+      "trigger": "after_wave",
+      "clear_condition": "all_dead",
+      "duration": 50.0,
+      "spawns": [
+        { "type": "wanderer", "count": 4, "interval": 1.4, "hp": 55, "speed": 50 },
+        { "type": "scout", "count": 6, "interval": 0.7, "hp": 30, "speed": 100 }
+      ],
+      "pickups": [{ "type": "repair", "count": 1, "x": 60 }, { "type": "energy", "count": 1, "x": 300 }]
+    }
+  ]
+}

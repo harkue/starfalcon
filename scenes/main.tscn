@@ -1,0 +1,156 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/fx/starfield.gd" id="2_starfield"]
+[ext_resource type="Texture2D" path="res://assets/bg/star_far.png" id="3_far"]
+[ext_resource type="Texture2D" path="res://assets/bg/star_mid.png" id="4_mid"]
+[ext_resource type="Texture2D" path="res://assets/bg/star_near.png" id="5_near"]
+[ext_resource type="Texture2D" path="res://assets/bg/debris.png" id="6_debris"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/player_bullet.tscn" id="8_pbullet"]
+[ext_resource type="Script" path="res://scripts/core/object_pool.gd" id="9_pool"]
+[ext_resource type="PackedScene" path="res://scenes/bullets/enemy_bullet.tscn" id="10_ebullet"]
+[ext_resource type="Script" path="res://scripts/level/wave_spawner.gd" id="14_wave"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="15_hud"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="16_pause"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Starfield" type="Node2D" parent="."]
+script = ExtResource("2_starfield")
+
+[node name="Far" type="Sprite2D" parent="Starfield"]
+position = Vector2(0, -32)
+texture = ExtResource("3_far")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 360, 704)
+texture_repeat = 2
+
+[node name="Mid" type="Sprite2D" parent="Starfield"]
+position = Vector2(0, -32)
+texture = ExtResource("4_mid")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 360, 704)
+texture_repeat = 2
+
+[node name="Near" type="Sprite2D" parent="Starfield"]
+position = Vector2(0, -32)
+texture = ExtResource("5_near")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 360, 704)
+texture_repeat = 2
+
+[node name="Debris" type="Sprite2D" parent="Starfield"]
+position = Vector2(0, -32)
+texture = ExtResource("6_debris")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 360, 704)
+texture_repeat = 2
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Player" parent="World" instance=ExtResource("7_player")]
+position = Vector2(180, 552)
+bullet_scene = ExtResource("8_pbullet")
+
+[node name="PlayerBulletPool" type="Node" parent="World"]
+script = ExtResource("9_pool")
+scene = ExtResource("8_pbullet")
+prewarm = 96
+max_size = 600
+pool_group = "player_bullet_pool"
+
+[node name="EnemyBulletPool" type="Node" parent="World"]
+script = ExtResource("9_pool")
+scene = ExtResource("10_ebullet")
+prewarm = 200
+max_size = 800
+pool_group = "enemy_bullet_pool"
+
+[node name="EnemyRoot" type="Node2D" parent="World"]
+
+[node name="PickupRoot" type="Node2D" parent="World"]
+
+[node name="WaveSpawner" type="Node" parent="World"]
+script = ExtResource("14_wave")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("15_hud")
+
+[node name="BG" type="ColorRect" parent="HUD"]
+offset_right = 360.0
+offset_bottom = 640.0
+color = Color(0.03, 0.05, 0.1, 0.35)
+
+[node name="Root" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="HP" type="Label" parent="HUD/Root"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 170.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 14
+text = "HP ###"
+
+[node name="Score" type="Label" parent="HUD/Root"]
+offset_left = 150.0
+offset_top = 8.0
+offset_right = 348.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 14
+text = "SCORE 000000"
+horizontal_alignment = 2
+
+[node name="Power" type="Label" parent="HUD/Root"]
+offset_left = 12.0
+offset_top = 28.0
+offset_right = 120.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 12
+text = "PWR 1"
+
+[node name="Wave" type="Label" parent="HUD/Root"]
+offset_left = 120.0
+offset_top = 28.0
+offset_right = 348.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 12
+text = "WAVE 1/1"
+horizontal_alignment = 2
+
+[node name="Bomb" type="Label" parent="HUD/Root"]
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 250.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 12
+text = "BOMB ----------"
+
+[node name="BossBar" type="Label" parent="HUD/Root"]
+visible = false
+offset_left = 12.0
+offset_top = 72.0
+offset_right = 348.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 12
+text = "BOSS ------------------------"
+
+[node name="Flash" type="ColorRect" parent="HUD/Root"]
+offset_right = 360.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+modulate = Color(1, 1, 1, 0)
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("16_pause")

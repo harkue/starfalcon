@@ -1,0 +1,39 @@
+{
+  "level_id": "L03",
+  "boss": { "hp": 1500, "score": 2000 },
+  "waves": [
+    {
+      "id": "w01",
+      "trigger": "time",
+      "clear_condition": "all_dead",
+      "duration": 45.0,
+      "spawns": [
+        { "type": "turret", "count": 2, "interval": 1.6, "hp": 80, "speed": 0, "x": [110, 250] },
+        { "type": "scout", "count": 5, "interval": 0.8, "hp": 35, "speed": 95 }
+      ]
+    },
+    {
+      "id": "w02",
+      "trigger": "after_wave",
+      "clear_condition": "all_dead",
+      "duration": 55.0,
+      "spawns": [
+        { "type": "elite", "count": 1, "interval": 1.0, "hp": 200, "speed": 55, "x": [180] },
+        { "type": "wanderer", "count": 3, "interval": 1.5, "hp": 60, "speed": 50 }
+      ],
+      "pickups": [{ "type": "crystal", "count": 1, "x": 180 }]
+    },
+    {
+      "id": "w03",
+      "trigger": "after_wave",
+      "clear_condition": "all_dead",
+      "duration": 60.0,
+      "spawns": [
+        { "type": "turret", "count": 2, "interval": 1.2, "hp": 70, "speed": 0, "x": [80, 280] },
+        { "type": "elite", "count": 1, "interval": 2.0, "hp": 180, "speed": 60 },
+        { "type": "scout", "count": 8, "interval": 0.55, "hp": 35, "speed": 110 }
+      ],
+      "pickups": [{ "type": "repair", "count": 1, "x": 45 }, { "type": "crystal", "count": 1, "x": 315 }]
+    }
+  ]
+}

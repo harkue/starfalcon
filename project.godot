@@ -1,0 +1,34 @@
+; StarFalcon Starter — Godot 4.8 / 像素风（逻辑 360×640，整数倍放大）
+config_version=5
+
+[application]
+
+config/name="StarFalcon Starter"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[autoload]
+
+EventBus="*res://scripts/core/event_bus.gd"
+GameInput="*res://scripts/core/game_input.gd"
+Game="*res://scripts/core/game_state.gd"
+Audio="*res://scripts/core/audio_manager.gd"
+
+[display]
+
+window/size/viewport_width=360
+window/size/viewport_height=640
+window/size/window_width_override=720
+window/size/window_height_override=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.03, 0.04, 0.09, 1)

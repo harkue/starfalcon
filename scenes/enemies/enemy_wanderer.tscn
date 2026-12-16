@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_wanderer.gd" id="1_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wanderer"]
+size = Vector2(18, 12)
+
+[node name="EnemyWanderer" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_enemy")
+max_hp = 60
+speed = 45.0
+score_value = 30
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wanderer")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(1, 0.62, 0.25, 1)
+polygon = PackedVector2Array(-12, -5, -6, -9, 6, -9, 12, -5, 8, 7, 0, 10, -8, 7)

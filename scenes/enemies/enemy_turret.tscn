@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_turret.gd" id="1_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_turret"]
+size = Vector2(20, 16)
+
+[node name="EnemyTurret" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_enemy")
+max_hp = 80
+speed = 0.0
+score_value = 40
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_turret")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.68, 0.45, 1, 1)
+polygon = PackedVector2Array(-10, -8, 10, -8, 10, 8, -10, 8)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(1, 0.9, 0.5, 1)
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)

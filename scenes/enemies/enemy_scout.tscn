@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_scout.gd" id="1_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(16, 14)
+
+[node name="EnemyScout" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_enemy")
+max_hp = 30
+speed = 70.0
+score_value = 10
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(1, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-9, -11, 9, -11, 5, 3, 0, 12, -5, 3)
